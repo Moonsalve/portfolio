@@ -8,10 +8,11 @@ on:
   pull_request:
     branches: [main]
   # La traza del encabezado se calcula al construir, así que sin una
-  # reconstrucción periódica se congelaría. Una vez al día basta: el calendario
-  # de contribuciones de GitHub no cambia más seguido que eso.
+  # reconstrucción periódica se congelaría. Una vez por semana (lunes 06:17
+  # UTC, 01:17 en Colombia) basta: la gráfica muestra la tendencia, no el día
+  # exacto, y una reconstrucción diaria era ruido en el historial de Actions.
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 # Solo lectura por defecto. El permiso de escribir en Pages vive en el job que
